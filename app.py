@@ -70,4 +70,4 @@ if st.button("Shikayat Darj Karein"):
                     time.sleep(2)
                     st.write("### 2. Official Draft & Details")
                     st.markdown(mock_draft)
-                    st.info("🚀 **Next Step:** Ab aap in documents ke saath is shikayat ko official portal par jama kar sakte hain.")
+                    st.info("🚀 **अगला कदम:** अब आप इन दस्तावेज के साथ इस शिकायत को आधिकारिक पोर्टल पर जमा कर सकते हैं।")
