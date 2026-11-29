@@ -35,7 +35,7 @@ if st.button("Shikayat Darj Karein"):
             with st.spinner("Sarkari draft tayar ho raha hai..."):
                 try:
                     # Yahan sabse stable model set kiya gaya hai
-                    model = genai.GenerativeModel('gemini-pro')
+                    model = genai.GenerativeModel('gemini-1.5-flash')
                     prompt = f"User problem: {user_input}\nProvide: 1. Empathetic reply in Hindi 2. Document checklist 3. Formal complaint letter in Hindi for Govt Portal."
                     response = model.generate_content(prompt)
                     
