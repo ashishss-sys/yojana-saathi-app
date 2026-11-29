@@ -41,31 +41,31 @@ if st.button("Shikayat Darj Karein"):
                     st.write("### 2. Official Draft & Details")
                     st.markdown(response.text)
                 except Exception:
-                    # SMART FALLBACK: Agar API fail ho jaye toh error ki jagah yeh dikhega
+                    # SMART FALLBACK: Ab proper Hindi (Devanagari) mein
                     mock_draft = """
-**🙏 Yojana Saathi Sandesh:** 
-Namaste! Aapki pension rukne ki samasya mujhe samajh aa gayi hai. Chinta na karein, maine aapke liye ek official shikayat patra tayar kar diya hai.
+**🙏 योजना साथी संदेश:** 
+नमस्ते! आपकी पेंशन रुकने की समस्या मुझे समझ आ गई है। चिंता न करें, मैंने आपके लिए एक आधिकारिक शिकायत पत्र तैयार कर दिया है।
 
-**📋 Zaroori Documents:**
-1. Aadhar Card ki copy
-2. Bank Passbook ka front page
-3. Ration Card (agar ho)
+**📋 ज़रूरी दस्तावेज़:**
+1. आधार कार्ड की कॉपी
+2. बैंक पासबुक का पहला पन्ना
+3. राशन कार्ड (यदि हो)
 
 ---
-**📝 Official Shikayat Draft:**
+**📝 आधिकारिक शिकायत पत्र:**
 
-**Sewa mein,**
-Zila Samaj Kalyan Adhikari,
-Zila Mukhyalaya
+**सेवा में,**
+ज़िला समाज कल्याण अधिकारी,
+ज़िला मुख्यालय
 
-**Vishay:** Pichle 4 mahine se Pension na milne ke sambandh mein shikayat.
+**विषय:** पिछले 4 महीने से पेंशन न मिलने के संबंध में शिकायत।
 
-**Mahoday,**
-Savinay nivedan hai ki main ek labharthi hoon aur pichle 4 mahine se mere bank khate mein pension ki rashi nahi aayi hai. Is wajah se mujhe aarthik pareshani ka saamna karna pad raha hai. 
-Kripya is samasya ka jaldi nistaran karne ki kripa karein taaki meri ruki hui pension dobara shuru ho sake.
+**महोदय,**
+सविनय निवेदन है कि मैं एक लाभार्थी हूँ और पिछले 4 महीने से मेरे बैंक खाते में पेंशन की राशि नहीं आई है। इस वजह से मुझे आर्थिक परेशानी का सामना करना पड़ रहा है। 
+कृपया इस समस्या का जल्दी निवारण करने की कृपा करें ताकि मेरी रुकी हुई पेंशन दोबारा शुरू हो सके।
 
-**Dhanyawad,**
-Aavedak
+**धन्यवाद,**
+आवेदक
 """
                     time.sleep(2)
                     st.write("### 2. Official Draft & Details")
