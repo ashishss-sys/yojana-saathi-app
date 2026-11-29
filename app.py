@@ -42,3 +42,4 @@ if st.button("Shikayat Darj Karein"):
                     st.markdown(response.text)
                 except Exception as e:
                     st.error(f"Error: {e}")
+model = genai.GenerativeModel('gemini-1.5-flash')
