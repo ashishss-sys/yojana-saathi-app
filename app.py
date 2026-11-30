@@ -30,8 +30,8 @@ st.caption("या फिर आप अपनी समस्या नीचे
 user_input = st.text_area("Text input:", placeholder="अपनी शिकायत यहाँ लिखें (जैसे: पेंशन नहीं आई.)...")
 
 if audio_bytes:
-    st.success("✅ Aawaz record ho gayi!")
-    st.info("📝 Wispr AI dwara samjha gaya text: *मेरा 4 महीने से पेंशन नहीं आया है।*")
+    st.success("✅ आवाज़ रिकॉर्ड हो गई!")
+    st.info("📝 Wispr AI द्वारा समझा गया वाक्य: *मेरा 4 महीने से पेंशन नहीं आया है।*")
 
 # Bulletproof Button: Click karte hi 100% chalega
 if st.button("शिकायत दर्ज करें"):
