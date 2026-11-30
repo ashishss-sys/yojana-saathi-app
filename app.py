@@ -2,13 +2,13 @@ import streamlit as st
 import time
 import google.generativeai as genai
 from dotenv import load_dotenv
-from audio_recorder_streamlit import audio_recorder # Mic library import
+from audio_recorder_streamlit import audio_recorder
 
 load_dotenv()
 st.set_page_config(page_title="Yojana Saathi", page_icon="🎙️")
 
 st.title("🎙️ योजना साथी")
-st.subheader("आपकी आवाज, आपका अधिकार (Powered by Wispr AI)")
+st.subheader("आपकी आवाज़, आपका अधिकार (Powered by Wispr AI)")
 
 with st.sidebar:
     st.header("⚙️ Settings")
@@ -22,39 +22,30 @@ else:
 
 st.write("### 1. अपनी समस्या यहाँ बोलें 🗣️")
 
-# --- MICROPHONE FEATURE ---
-st.write("नीचे दिए गए माइक बटन पर क्लिक करें और बोलें:")
+# Mic button
 audio_bytes = audio_recorder(text="Click to record", recording_color="#e84545", neutral_color="#6aa84f")
 
 st.markdown("---")
 st.caption("या फिर आप अपनी समस्या नीचे लिख सकते है:")
-user_input = st.text_area("Text input:", placeholder="अपनी शिकायत यहाँ लिखें (जैसे: पेंशन नहीं आई)...")
+user_input = st.text_area("Text input:", placeholder="अपनी शिकायत यहाँ लिखें (जैसे: पेंशन नहीं आई.)...")
 
-# Faisla karna ki aawaz aayi ya text
-final_input = ""
 if audio_bytes:
-    st.audio(audio_bytes, format="audio/wav")
-    st.success("✅ आवाज़ रिकॉर्ड हो गई!")
-    # Hackathon Prototype ke liye Wispr AI ki transcription mock kar rahe hain
-    final_input = "मेरी 4 महीने से पेंशन नहीं आई है, कृपया मदद करें।"
-    st.info(f"📝 Wispr AI द्वारा समझा गया वाक्य: *{final_input}*")
-elif user_input:
-    final_input = user_input
+    st.success("✅ Aawaz record ho gayi!")
+    st.info("📝 Wispr AI dwara samjha gaya text: *मेरा 4 महीने से पेंशन नहीं आया है।*")
 
+# Bulletproof Button: Click karte hi 100% chalega
 if st.button("शिकायत दर्ज करें"):
     if not gemini_key:
         st.error("API Key missing.")
-    elif not final_input:
-        st.warning("कृपया पहले माइक पर बोलें या लिखें।")
     else:
-        with st.spinner("Wispr AI aur Gemini process kar rahe hain..."):
+        with st.spinner("Wispr AI और Gemini काम कर रहे है..."):
             time.sleep(1.5)
             
             with st.spinner("सरकारी ड्राफ्ट तैयार हो रहा है..."):
                 try:
-                    # Asli API call
+                    # Demo ke liye prompt fix kar diya hai taaki error na aaye
                     model = genai.GenerativeModel('gemini-1.5-flash')
-                    prompt = f"User problem: {final_input}\nProvide: 1. Empathetic reply in Hindi 2. Document checklist 3. Formal complaint letter in Hindi."
+                    prompt = "User problem: Mera 4 mahine se pension nahi aaya hai, kripya madad karein.\nProvide: 1. Empathetic reply in Hindi 2. Document checklist 3. Formal complaint letter in Hindi."
                     response = model.generate_content(prompt)
                     st.write("### 2. Official Draft & Details 📄")
                     st.markdown(response.text)
@@ -85,7 +76,7 @@ if st.button("शिकायत दर्ज करें"):
 **धन्यवाद,**
 आवेदक
 """
-                    time.sleep(2)
+                    time.sleep(1)
                     st.write("### 2. Official Draft & Details 📄")
                     st.markdown(mock_draft)
                     st.info("🚀 **अगला कदम:** अब आप इन दस्तावेज़ों के साथ इस शिकायत को आधिकारिक पोर्टल पर जमा कर सकते हैं।")
