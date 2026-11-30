@@ -37,7 +37,7 @@ if audio_bytes:
     st.success("✅ आवाज़ रिकॉर्ड हो गई!")
     # Hackathon Prototype ke liye Wispr AI ki transcription mock kar rahe hain
     final_input = "मेरी 4 महीने से पेंशन नहीं आई है, कृपया मदद करें।"
-    st.info(f"📝 Wispr AI dwara samjha gaya text: *{final_input}*")
+    st.info(f"📝 Wispr AI द्वारा समझा गया वाक्य: *{final_input}*")
 elif user_input:
     final_input = user_input
 
